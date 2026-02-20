@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3D Grid – Final Clean Version</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#ffffff;
+  font-family:Arial, sans-serif;
+}
+
+/* ===== WORLD (Shared 3D Space) ===== */
+.world{
+  perspective:1400px;
+  perspective-origin:50% 50%;
+  display:inline-block;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:280px 280px;
+  gap:60px;
+}
+
+.full{
+  grid-column: span 2;
+}
+
+input{ display:none; }
+
+/* ===== BOB WRAPPER (animation only) ===== */
+.card-bob{
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Stagger timing */
+.grid label:nth-child(1) .card-bob { animation-delay: 0s; }
+.grid label:nth-child(2) .card-bob { animation-delay: .8s; }
+.grid label:nth-child(3) .card-bob { animation-delay: 1.6s; }
+
+/* Vertical floating only */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===== CARD (3D rotation only) ===== */
+.card{
+  --w:280px;
+  --h:180px;
+  --d:30px;
+
+  width:var(--w);
+  height:var(--h);
+
+  position:relative;
+  transform-style:preserve-3d;
+  transform:rotateX(20deg) rotateY(-25deg);
+  transition:transform 1s cubic-bezier(.22,1,.36,1);
+
+  cursor:pointer;
+}
+
+/* Spin on click */
+input:checked + .card-bob .card{
+  transform:rotateX(20deg) rotateY(155deg);
+}
+
+/* Full width override */
+.full .card{
+  --w:620px;  /* 280 + 280 + 60 gap */
+  --h:200px;
+}
+
+/* ===== FACES ===== */
+.face{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-style:preserve-3d;
+}
+
+/* FRONT */
+.front{
+  width:var(--w);
+  height:var(--h);
+  background:#4f46e5;
+  color:white;
+  padding:20px;
+  box-sizing:border-box;
+
+  transform:
+    translate(-50%,-50%)
+    translateZ(calc(var(--d)/2));
+}
+
+/* BACK */
+.back{
+  width:var(--w);
+  height:var(--h);
+  background:#312e81;
+
+  transform:
+    translate(-50%,-50%)
+    rotateY(180deg)
+    translateZ(calc(var(--d)/2));
+}
+
+/* RIGHT */
+.right{
+  width:var(--d);
+  height:var(--h);
+  background:#3730a3;
+
+  transform:
+    translate(-50%,-50%)
+    rotateY(90deg)
+    translateZ(calc(var(--w)/2));
+}
+
+/* LEFT */
+.left{
+  width:var(--d);
+  height:var(--h);
+  background:#4338ca;
+
+  transform:
+    translate(-50%,-50%)
+    rotateY(-90deg)
+    translateZ(calc(var(--w)/2));
+}
+
+/* TOP */
+.top{
+  width:var(--w);
+  height:var(--d);
+  background:#6366f1;
+
+  transform:
+    translate(-50%,-50%)
+    rotateX(90deg)
+    translateZ(calc(var(--h)/2));
+}
+
+/* BOTTOM */
+.bottom{
+  width:var(--w);
+  height:var(--d);
+  background:#3730a3;
+
+  transform:
+    translate(-50%,-50%)
+    rotateX(-90deg)
+    translateZ(calc(var(--h)/2));
+}
+
+h3{margin:0;}
+p{margin-top:8px;font-size:14px;}
+
+</style>
+</head>
+<body>
+
+<div class="world">
+  <div class="grid">
+
+    <!-- CARD 1 -->
+    <label>
+      <input type="checkbox">
+      <div class="card-bob">
+        <div class="card">
+          <div class="face front">
+            <h3>Card 1</h3>
+            <p>Floating + Spin</p>
+          </div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+    </label>
+
+    <!-- CARD 2 -->
+    <label>
+      <input type="checkbox">
+      <div class="card-bob">
+        <div class="card">
+          <div class="face front">
+            <h3>Card 2</h3>
+            <p>Floating + Spin</p>
+          </div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+    </label>
+
+    <!-- CARD 3 -->
+    <label class="full">
+      <input type="checkbox">
+      <div class="card-bob">
+        <div class="card">
+          <div class="face front">
+            <h3>Card 3</h3>
+            <p>Floating + Spin</p>
+          </div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+    </label>
+
+  </div>
+</div>
+
+</body>
+</html>
